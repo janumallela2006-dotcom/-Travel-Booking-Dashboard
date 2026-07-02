@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Travel Booking Dashboard</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f4f7fc;
+}
+
+header{
+    background:#0077b6;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+
+.container{
+    max-width:1200px;
+    margin:30px auto;
+    padding:20px;
+}
+
+.search-box{
+    display:flex;
+    flex-wrap:wrap;
+    gap:15px;
+    justify-content:center;
+    margin-bottom:30px;
+}
+
+.search-box input,
+.search-box select{
+    padding:12px;
+    width:220px;
+    border:1px solid #ccc;
+    border-radius:6px;
+    font-size:16px;
+}
+
+.search-box button{
+    padding:12px 25px;
+    background:#0077b6;
+    color:white;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+.search-box button:hover{
+    background:#005f8d;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:20px;
+}
+
+.card{
+    background:white;
+    border-radius:10px;
+    overflow:hidden;
+    box-shadow:0 5px 12px rgba(0,0,0,.2);
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+}
+
+.card img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+}
+
+.content{
+    padding:20px;
+}
+
+.price{
+    color:green;
+    font-size:22px;
+    font-weight:bold;
+    margin:10px 0;
+}
+
+button.book{
+    width:100%;
+    padding:10px;
+    border:none;
+    background:#28a745;
+    color:white;
+    border-radius:5px;
+    cursor:pointer;
+    font-size:16px;
+}
+
+button.book:hover{
+    background:#218838;
+}
+</style>
+
+</head>
+<body>
+
+<header>
+<h1>✈ Travel Booking Dashboard</h1>
+<p>Find Your Dream Destination</p>
+</header>
+
+<div class="container">
+
+<div class="search-box">
+
+<input type="text" id="search" placeholder="Search Destination">
+
+<select id="category">
+<option value="All">All</option>
+<option value="Beach">Beach</option>
+<option value="Hill Station">Hill Station</option>
+<option value="City">City</option>
+</select>
+
+<button onclick="filterTrips()">Search</button>
+
+</div>
+
+<div class="cards" id="cards"></div>
+
+</div>
+
+<script>
+
+const trips=[
+
+{
+name:"Goa",
+category:"Beach",
+price:12000,
+days:"3 Days / 2 Nights",
+image:"https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?w=700"
+},
+
+{
+name:"Manali",
+category:"Hill Station",
+price:18000,
+days:"5 Days / 4 Nights",
+image:"https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=700"
+},
+
+{
+name:"Hyderabad",
+category:"City",
+price:8000,
+days:"2 Days / 1 Night",
+image:"https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=700"
+},
+
+{
+name:"Ooty",
+category:"Hill Station",
+price:15000,
+days:"4 Days / 3 Nights",
+image:"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=700"
+},
+
+{
+name:"Andaman",
+category:"Beach",
+price:25000,
+days:"6 Days / 5 Nights",
+image:"https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=700"
+},
+
+{
+name:"Mumbai",
+category:"City",
+price:10000,
+days:"3 Days / 2 Nights",
+image:"https://images.unsplash.com/photo-1526481280695-3c4691f9f1d2?w=700"
+}
+
+];
+
+const cards=document.getElementById("cards");
+
+function displayTrips(list){
+
+cards.innerHTML="";
+
+list.forEach(trip=>{
+
+cards.innerHTML+=`
+
+<div class="card">
+
+<img src="${trip.image}">
+
+<div class="content">
+
+<h2>${trip.name}</h2>
+
+<p><b>Category:</b> ${trip.category}</p>
+
+<p>${trip.days}</p>
+
+<p class="price">₹${trip.price}</p>
+
+<button class="book"
+onclick="book('${trip.name}')">
+Book Now
+</button>
+
+</div>
+
+</div>
+
+`;
+
+});
+
+}
+
+displayTrips(trips);
+
+function filterTrips(){
+
+const search=document.getElementById("search").value.toLowerCase();
+
+const category=document.getElementById("category").value;
+
+const result=trips.filter(trip=>{
+
+const matchName=trip.name.toLowerCase().includes(search);
+
+const matchCategory=category==="All" || trip.category===category;
+
+return matchName && matchCategory;
+
+});
+
+displayTrips(result);
+
+}
+
+function book(place){
+
+alert("Your trip to "+place+" has been booked successfully!");
+
+}
+
+</script>
+
+</body>
+</html>
